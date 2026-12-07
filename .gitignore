@@ -1,0 +1,20 @@
+# venvs, third-party clones, downloaded models
+.venv-*/
+third_party/
+models/
+
+# derived data (rebuild: work/m7/dump_lmdb.py; extraction: work/m8/*)
+work/m7/data/
+work/m7/out/
+work/m7/train.log
+work/m8/real/
+work/m8/pseudo/
+
+# release packages (staged tree + zips; rebuild with dist/ recipe)
+dist/
+
+# test artifacts
+*.mp4
+.resume
+__pycache__/
+*.pyc

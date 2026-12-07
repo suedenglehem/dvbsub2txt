@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="/node_modules/shaka-player/dist/shaka-player.compiled.js"></script><script src="common.js"></script></head>
+<body><video id="v" muted autoplay playsinline width="480"></video>
+<script>
+if (shaka.log) shaka.log.level = 0;
+const v = document.getElementById("v");
+const player = new shaka.Player(v);
+player.configure("stream.textDisplay", true);
+player.addEventListener("error", (e) => { window.err += "shaka:" + e.detail.severity + "/" + e.detail.code + ";"; });
+player.load("/dash_tx3e/manifest.mpd").then(() => {
+    return player.getTextTracks();
+}).then((ts) => {
+    (ts || []).forEach((t) => player.selectTextTrack(t));
+    Array.from(v.textTracks).forEach((t) => { if (t.kind === "subtitles") t.mode = "showing"; });
+    v.play().catch(() => {});
+}).catch(() => {});
+</script></body></html>

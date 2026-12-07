@@ -1,0 +1,60 @@
+{
+ "hlsjs_hls": {
+  "cues": [
+   "OK, Jimmy Figgis.",
+   "Where the hell are you?",
+   "Oh, Larry."
+  ],
+  "err": "",
+  "console": [],
+  "currentTime": 4.880874,
+  "expectedHits": 3
+ },
+ "shaka_hls": {
+  "cues": [
+   "OK, Jimmy Figgis.",
+   "Where the hell are you?",
+   "Oh, Larry."
+  ],
+  "err": "",
+  "console": [],
+  "currentTime": 4.986638,
+  "expectedHits": 3
+ },
+ "shaka_dash_tx3e": {
+  "cues": [],
+  "err": "",
+  "console": [],
+  "currentTime": 15.978818,
+  "expectedHits": 0
+ },
+ "shaka_dash_stld": {
+  "cues": [
+   "OK, Jimmy Figgis.",
+   "Where the hell are you?",
+   "Oh, Larry."
+  ],
+  "err": "",
+  "console": [],
+  "currentTime": 4.968612,
+  "expectedHits": 3
+ },
+ "dashjs_dash_tx3e": {
+  "cues": [],
+  "err": "",
+  "console": [],
+  "currentTime": 60,
+  "expectedHits": 0
+ },
+ "dashjs_dash_stld": {
+  "cues": [
+   "OK, Jimmy Figgis.",
+   "Where the hell are you?",
+   "Oh, Larry."
+  ],
+  "err": "",
+  "console": [],
+  "currentTime": 14.972886,
+  "expectedHits": 3
+ }
+}

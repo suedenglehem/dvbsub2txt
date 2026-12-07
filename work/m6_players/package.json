@@ -1,0 +1,19 @@
+{
+  "name": "m6_players",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dashjs": "^5.3.0",
+    "hls.js": "^1.7.4",
+    "playwright": "^1.65.2",
+    "shaka-player": "^5.3.7"
+  }
+}
