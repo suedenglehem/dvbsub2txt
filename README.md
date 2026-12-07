@@ -6,19 +6,29 @@ subtitle filter: decodes DVB-SUB (dvb_subtitle) bitmaps, runs OCR
 real selectable tracks (mov_text MP4, HLS WebVTT, DASH TTML, sidecar
 VTT/SRT), not burn-in.
 
-## Build
+## Quick test — `test.sh`
 
-FFmpeg tree: `/dd2/andrei/ffmpeg-docker/ffmpeg-src`, branch
-`dvbsub2text` (dual-engine commit `f18f3f36db` merged in).
+    ./test.sh <input.ts> <output.mp4>
 
-    ./configure --enable-gpl --enable-libx264 ... \
-        --enable-libonnxruntime          # ORT headers vendored in tree
-    make -j 32
+Runs **both engines** (PP-OCRv4 + CRNN) on an MPEG-TS file that has a
+`dvb_subtitle` stream and writes, per engine:
 
-Runtime libs (ONNX Runtime + cuDNN) must be on `LD_LIBRARY_PATH`, e.g.:
+- `<output>_ppocrv4.mp4`, `<output>_crnn.mp4` — video with the OCR'd
+  subtitles **burned in** (libass), for quick eyeballing;
+- `<output>_ppocrv4.vtt`, `<output>_crnn.vtt` — the sidecar text tracks.
 
-    export LD_LIBRARY_PATH=<ort>/runtimes/linux-x64/native:\
-    /usr/local/cuda-12.8/lib64:<venv>/nvidia/cudnn/lib
+Two steps per engine: (1) `[0:s]dvbsub2text=…[dsub]` → WebVTT sidecar
+(OCR of the DVB-SUB bitmaps); (2) `-vf subtitles=<sidecar>` burns it
+onto a re-encoded MP4. Cue timestamps are shifted by the
+subtitle-stream/video-stream start delta (e.g. 2.54 s on UK_E4), so the
+burned cues align with the video. PP-OCRv4 uses the GPU EP when a
+GPU-capable ONNX Runtime + NVIDIA driver are present, CPU EP otherwise;
+CRNN runs on the CPU EP.
+
+In the **release packages** (`bin/ffmpeg` + bundled `lib/` + `models/`)
+`test.sh` is fully portable — unpack anywhere and run it as-is. In the
+source repo it points at the local model paths under `work/` and needs
+the built FFmpeg tree + ONNX Runtime on `LD_LIBRARY_PATH`.
 
 ## Filter options
 
